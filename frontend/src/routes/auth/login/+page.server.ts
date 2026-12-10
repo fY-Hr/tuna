@@ -1,5 +1,5 @@
-import { API_BASE_URL } from "$app/env/private";
 import { fail, redirect } from "@sveltejs/kit";
+import { AuthApiError, authApiRequest } from "#lib/server/auth";
 import type { Actions } from "./$types";
 import { dev } from "$app/env";
 
@@ -14,26 +14,35 @@ export const actions = {
     }
 
     try {
-      const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password }),
+			const body = await authApiRequest("api/auth/login", { username, password });
+
+			const refreshToken: string | undefined = body?.refresh_token;
+			const accessToken: string | undefined = body?.access_token;
+
+			if(!accessToken || !refreshToken) return fail(502, { message: "Invalid response from API", username });
+
+      cookies.set("session", accessToken, {
+        path: "/",
+        httpOnly: true,
+        sameSite: "lax",
+        secure: !dev,
+        maxAge: body?.expires_in,
+      });
+      cookies.set("refresh", refreshToken, {
+        path: "/",
+        httpOnly: true,
+        sameSite: "lax",
+        secure: !dev,
+        maxAge: 60 * 60 * 24 * 7,
       });
 
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        return fail(res.status, { message: errData.message || "Login failed", username });
+    } catch (err) {
+      if (err instanceof AuthApiError) {
+        return fail(err.status, { message: err.message, username });
       }
 
-			const body = await res.json().catch(() => null);
-			const accessToken: string | undefined = body?.access_token;
-			if(!accessToken) return fail(502, { message: "Invalid response from API", username });
-
-      cookies.set("session", accessToken, { path: "/", httpOnly: true, sameSite: "lax", secure: !dev, maxAge: body.expires_in});
-			cookies.set("refresh", body.refresh_token, { path: "/", httpOnly: true, sameSite: "lax", secure: !dev, maxAge: 60 * 60 * 24 * 7})
-
-    } catch (err) {
-      return fail(500, { message: "Could not connect to API service", error: err });
+      console.error("Login request failed: ", err)
+      return fail(500, { message: "Could not connect to API service", username });
     }
 
     redirect(303, "/home");

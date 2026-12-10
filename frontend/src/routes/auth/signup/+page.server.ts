@@ -1,4 +1,5 @@
 import { API_BASE_URL } from "$app/env/private";
+import { AuthApiError, authApiRequest } from "#lib/server/auth";
 import { fail, redirect } from "@sveltejs/kit";
 import type { Actions } from "./$types";
 
@@ -24,22 +25,14 @@ export const actions = {
     }
 
     try {
-      const res = await fetch(`${API_BASE_URL}/api/auth/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, email, password }),
-      });
-
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        return fail(res.status, {
-          message: errData.message || "Registration failed",
-          username,
-          email,
-        });
-      }
+      const res = await authApiRequest(`api/auth/register`, { username, email, password });
     } catch (err) {
-      return fail(500, { message: "Registration failed", error: err, username, email});
+      if(err instanceof AuthApiError) {
+        return fail(err.status, { message: err.message, username, email });
+      }
+
+      console.error("Registration request failed: ", err)
+      return fail(500, { message: "Registration failed", username, email});
     }
 
     redirect(303, "/auth/login");

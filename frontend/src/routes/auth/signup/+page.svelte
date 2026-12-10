@@ -56,7 +56,7 @@
           <FloatingInput id="username" name="username" label="Username" bind:value={username} invalid={form?.missing && !username} />
           <FloatingInput id="email" name="email" label="Email" bind:value={email} invalid={form?.missing && !email} />
           <FloatingInput id="password" name="password" type="password" label="Password" bind:value={password} invalid={form?.missing && !password} />
-          <FloatingInput id="confirmPassword" name="confirmPassword" type="password" label="Confirm Password" bind:value={confirmPassword} invalid={!isPasswordMatch && !!password} oninput={() => isPasswordMatch} />
+          <FloatingInput id="confirmPassword" name="confirmPassword" type="password" label="Confirm Password" bind:value={confirmPassword} invalid={confirmPassword.length > 0 && !isPasswordMatch} />
         </div>
 
         <SubmitButton status={status} buttonText="Sign Up" />
