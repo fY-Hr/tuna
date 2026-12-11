@@ -26,3 +26,4 @@ vite.config.ts.timestamp-*
 !.vscode/extensions.json
 
 .zed
+.vscode

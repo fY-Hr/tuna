@@ -20,7 +20,7 @@
   }: Props = $props();
 </script>
 
-<div class="w-full h-full flex flex-col justify-end items-center md:h-auto md:w-2xl md:flex-row md:bg-white md:rounded-xl md:p-2 md:pb-0 text-gray-700 md:shadow-xl">
+<div class="w-full h-full flex flex-col justify-end items-center md:h-auto md:w-2xl md:flex-row md:bg-white md:rounded-xl md:p-2 md:pb-0 text-gray-700">
   <div class="w-full h-4/6 bg-white flex flex-col rounded-t-[3rem] md:rounded-none md:w-1/2 md:h-full md:p-8">
     <div class="flex flex-col items-center pt-7 md:pt-0">
       <div class="flex flex-col items-center md:hidden">

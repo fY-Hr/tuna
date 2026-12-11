@@ -1,47 +1,45 @@
 import { API_BASE_URL } from "$app/env/private";
-
-type AuthApiResponse = {
-  access_token?: unknown;
-  refresh_token?: unknown;
-  expires_in?: unknown;
-  message?: unknown;
-}
+import { z } from "zod";
 
 export class AuthApiError extends Error {
   // i just know that Error has no status attribute rn
   public status: number;
 
-  constructor(message: string, status: number){
+  constructor(message: string, status: number) {
     super(message);
     this.name = "AuthApiError";
     this.status = status;
   }
 }
 
-function getApiMessage(body: unknown): string | undefined {
-	if (typeof body === 'object' && body !== null && 'message' in body) {
-		const message = body.message;
-		return typeof message === 'string' ? message : undefined;
-	}
+const errorResponseSchema = z.object({ message: z.string() });
 
-	return undefined;
-}
-
-export async function authApiRequest(path: string, payload: Record<string, string>): Promise<AuthApiResponse> {
+export async function authApiRequest<T extends z.ZodType>(
+  path: string,
+  payload: Record<string, string>,
+  schema: T,
+): Promise<z.infer<T>> {
   const res = await fetch(`${API_BASE_URL}/${path}`, {
     method: "POST",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
     },
-    body: JSON.stringify(payload)
+    body: JSON.stringify(payload),
   });
 
   const body: unknown = await res.json().catch(() => null);
-  const message = getApiMessage(body);
 
-  if(!res.ok){
-    throw new AuthApiError(message ?? "Authentication request failed", res.status)
+  if (!res.ok) {
+    const errorParse = errorResponseSchema.safeParse(body);
+    throw new AuthApiError(errorParse.success ? errorParse.data.message : "Authentication request failed", res.status);
   }
 
-  return body as AuthApiResponse;
+  const parsed = schema.safeParse(body);
+
+  // so with zod validation, you can check the parse success or not by checking the `success` property
+  if (!parsed.success) {
+    throw new AuthApiError("Invalid response from API", 502);
+  }
+
+  return parsed.data;
 }
