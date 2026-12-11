@@ -1,5 +1,5 @@
 import { fail, redirect } from "@sveltejs/kit";
-import { AuthApiError, authApiRequest } from "#lib/server/auth";
+import { AuthApiError, authApiRequest } from "#lib/server/auth.ts";
 import type { Actions } from "./$types";
 import { dev } from "$app/env";
 import { z } from "zod";
