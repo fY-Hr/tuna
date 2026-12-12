@@ -1,4 +1,3 @@
-import { API_BASE_URL } from "$app/env/private";
 import { AuthApiError, authApiRequest } from "#lib/server/auth.ts";
 import { fail, redirect } from "@sveltejs/kit";
 import type { Actions } from "./$types";
