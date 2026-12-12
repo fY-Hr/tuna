@@ -1,7 +1,7 @@
 <script lang="ts">
-  import FloatingInput from "../../../lib/components/FloatingInput.svelte";
-  import SubmitButton from "../../../lib/components/SubmitButton.svelte";
-  import AuthCard from "../../../lib/components/AuthCard.svelte";
+  import FloatingInput from "#lib/components/FloatingInput.svelte";
+  import SubmitButton from "#lib/components/SubmitButton.svelte";
+  import AuthCard from "#lib/components/AuthCard.svelte";
 
   import { enhance } from "$app/forms";
   import { refreshAll, goto } from "$app/navigation";

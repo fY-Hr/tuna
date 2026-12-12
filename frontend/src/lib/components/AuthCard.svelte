@@ -1,6 +1,6 @@
 <script lang="ts">
-  import tunaIcon from "../assets/tuna-icon.svg";
-  import tunaIconOpen from "../assets/tuna-icon-open.svg";
+  import tunaIcon from "#lib/assets/tuna-icon.svg";
+  import tunaIconOpen from "#lib/assets/tuna-icon-open.svg";
   import type { Snippet } from 'svelte';
 
   interface Props {
