@@ -53,10 +53,10 @@
           <p class="text-red-500 text-sm">{form.message}</p>
         {/if}
         <div class="flex flex-col gap-4 w-full">
-          <FloatingInput id="username" name="username" label="Username" bind:value={username} invalid={form?.missing && !username} />
-          <FloatingInput id="email" name="email" label="Email" bind:value={email} invalid={form?.missing && !email} />
-          <FloatingInput id="password" name="password" type="password" label="Password" bind:value={password} invalid={form?.missing && !password} />
-          <FloatingInput id="confirmPassword" name="confirmPassword" type="password" label="Confirm Password" bind:value={confirmPassword} invalid={confirmPassword.length > 0 && !isPasswordMatch} />
+          <FloatingInput id="username" name="username" label="Username" bind:value={username} error={form?.errors?.username?.[0]} />
+          <FloatingInput id="email" name="email" label="Email" bind:value={email} error={form?.errors?.email?.[0]} />
+          <FloatingInput id="password" name="password" type="password" label="Password" bind:value={password} error={form?.errors?.password?.[0]} />
+          <FloatingInput id="confirmPassword" name="confirmPassword" type="password" label="Confirm Password" bind:value={confirmPassword} error={confirmPassword.length > 0 && !isPasswordMatch ? "Passwords do not match" : (isPasswordMatch ? undefined : form?.errors?.confirmPassword?.[0])} />
         </div>
 
         <SubmitButton status={status} buttonText="Sign Up" />

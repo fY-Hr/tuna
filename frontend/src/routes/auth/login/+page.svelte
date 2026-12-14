@@ -78,8 +78,8 @@
         <p class="text-red-500 text-sm">{form.message}</p>
       {/if}
       <div class="flex flex-col gap-4 w-full">
-        <FloatingInput id="username" name="username" label="Username" bind:value={username} invalid={form?.missing && !username} />
-        <FloatingInput id="password" name="password" type="password" label="Password" bind:value={password} invalid={form?.missing && !password} />
+        <FloatingInput id="username" name="username" label="Username" bind:value={username} error={form?.error?.username?.[0]} />
+        <FloatingInput id="password" name="password" type="password" label="Password" bind:value={password} error={form?.error?.password?.[0]} />
       </div>
 
       <SubmitButton status={status} buttonText="Log In" />
