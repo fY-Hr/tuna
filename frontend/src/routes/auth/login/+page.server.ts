@@ -10,7 +10,7 @@ export const actions = {
     const username = data.get("username")?.toString();
     const password = data.get("password")?.toString();
 
-    const authResponseSchema = z.object({
+    const loginResponseSchema = z.object({
       access_token: z.string().min(1),
       refresh_token: z.string().min(1),
       expires_in: z.number().int().positive(),
@@ -22,7 +22,7 @@ export const actions = {
     }
 
     try {
-      const body = await authApiRequest("api/auth/login", { username, password }, authResponseSchema);
+      const body = await authApiRequest("api/auth/login", { username, password }, loginResponseSchema);
       setAuthCookies(cookies, body);
     } catch (err) {
       if (err instanceof AuthApiError) {
