@@ -25,6 +25,7 @@ export async function authApiRequest<T extends z.ZodType>(
       "Content-Type": "application/json",
     },
     body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(5000), // timeout after 5 sec
   });
 
   const body: unknown = await res.json().catch(() => null);
