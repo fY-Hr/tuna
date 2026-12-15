@@ -65,9 +65,9 @@
       <div
         in:fly={{ y: 20, duration: 300 }}
         out:fade={{ duration: 300 }}
-        class="p-4 bg-white text-[#7BA0FF] rounded-full flex items-center justify-center gap-2"
+        class="theme-surface theme-text-primary-color p-4 rounded-full flex items-center justify-center gap-2"
       >
-        <CircleCheck color="#7BA0FF" size={18} /> Account created successfully!
+        <CircleCheck color="var(--color-primary)" size={18} /> Account created successfully!
       </div>
     </div>
   {/if}
@@ -84,7 +84,7 @@
 
       <SubmitButton status={status} buttonText="Log In" />
 
-      <p class="text-sm text-gray-400">New here? <a href="/auth/signup" class="text-[#7BA0FF] underline">Create an account</a></p>
+      <p class="theme-text-secondary text-sm">New here? <a href="/auth/signup" class="theme-text-primary-color underline">Create an account</a></p>
     </form>
   </AuthCard>
 

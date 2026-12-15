@@ -1,1 +1,90 @@
 @import "tailwindcss";
+
+/*
+ * Theme tokens are semantic: components should use what a color means,
+ * rather than depending on a specific hex value.
+ */
+:root {
+  color-scheme: light;
+
+  --color-primary: #7ba0ff;
+  --color-background: #fcfcfc;
+  --color-background-secondary: #ffffff;
+  --color-surface: #ffffff;
+  --color-font-primary: #364153;
+  --color-font-secondary: rgb(54 65 83 / 50%);
+  --color-line: #efefef;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-primary: #7ba0ff;
+  --color-background: #000022;
+  --color-background-secondary: #1a1a44;
+  --color-surface: #1a1a44;
+  --color-font-primary: #ffffff;
+  --color-font-secondary: rgb(255 255 255 / 50%);
+  --color-line: #282848;
+}
+
+/* Use the OS preference unless the application explicitly chose a theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --color-background: #000022;
+    --color-background-secondary: #1a1a44;
+    --color-surface: #1a1a44;
+    --color-font-primary: #ffffff;
+    --color-font-secondary: rgb(255 255 255 / 50%);
+    --color-line: #282848;
+  }
+}
+
+html,
+body {
+  background-color: var(--color-background);
+  color: var(--color-font-primary);
+}
+
+.theme-background {
+  background-color: var(--color-background);
+}
+
+.theme-background-secondary {
+  background-color: var(--color-background-secondary);
+}
+
+.theme-surface {
+  background-color: var(--color-surface);
+}
+
+.theme-primary {
+  background-color: var(--color-primary);
+}
+
+.theme-text-primary {
+  color: var(--color-font-primary);
+}
+
+.theme-text-secondary {
+  color: var(--color-font-secondary);
+}
+
+.theme-text-primary-color {
+  color: var(--color-primary);
+}
+
+.theme-border {
+  border-color: var(--color-line);
+}
+
+.theme-focus:focus {
+  border-color: var(--color-primary);
+}
+
+.theme-button:hover {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+}

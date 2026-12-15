@@ -20,11 +20,11 @@
   }: Props = $props();
 </script>
 
-<div class="w-full h-full flex flex-col justify-end items-center md:h-auto md:w-2xl md:flex-row md:bg-white md:rounded-xl md:p-2 md:pb-0 text-gray-700">
-  <div class="w-full h-4/6 bg-white flex flex-col rounded-t-[3rem] md:rounded-none md:w-1/2 md:h-full md:p-8">
+<div class="theme-surface theme-text-primary w-full h-full flex flex-col justify-end items-center md:h-auto md:w-2xl md:flex-row md:rounded-xl md:p-2 md:pb-0">
+  <div class="theme-surface w-full h-4/6 flex flex-col rounded-t-[3rem] md:rounded-none md:w-1/2 md:h-full md:p-8">
     <div class="flex flex-col items-center pt-7 md:pt-0">
       <div class="flex flex-col items-center md:hidden">
-        <h1 class="text-3xl font-bold">{title}<span class="text-[#7BA0FF]">{coloredText}</span>!</h1>
+        <h1 class="text-3xl font-bold">{title}<span class="theme-text-primary-color">{coloredText}</span>!</h1>
         <p class="text-md">{subtitle}</p>
       </div>
       {#if children}
@@ -34,8 +34,8 @@
   </div>
 
   <div class="hidden md:flex w-1/2 h-full p-8 pb-0 flex-col justify-between gap-3">
-    <div class="flex flex-col text-gray-700">
-      <h1 class="text-4xl font-bold">{title}<span class="text-[#7BA0FF]">{coloredText}</span>!</h1>
+    <div class="flex flex-col theme-text-primary">
+      <h1 class="text-4xl font-bold">{title}<span class="theme-text-primary-color">{coloredText}</span>!</h1>
       <p class="text-md">{subtitle}</p>
     </div>
     <div class="flex justify-center relative">

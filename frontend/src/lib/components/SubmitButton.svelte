@@ -12,7 +12,7 @@
 </script>
 
 <button
-  class="w-full md:py-2 py-3 font-semibold bg-[#7BA0FF] text-white rounded-full transition-all duration-100 hover:cursor-pointer hover:bg-white hover:text-[#7BA0FF] border-2 border-[#7BA0FF] flex justify-center"
+  class="theme-button theme-primary w-full md:py-2 py-3 font-semibold text-white rounded-full transition-all duration-100 hover:cursor-pointer theme-border border-2 flex justify-center"
   disabled={status === "loading"}
 >
   {#if status == "loading"}
