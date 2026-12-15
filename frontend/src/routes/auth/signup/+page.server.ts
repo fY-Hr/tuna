@@ -1,52 +1,59 @@
-import { API_BASE_URL } from "$app/env/private";
+import { AuthApiError, authApiRequest } from "#lib/server/auth.ts";
 import { fail, redirect } from "@sveltejs/kit";
-import type { Actions, PageServerLoad } from "./$types";
+import { getString } from "#lib/helper/getString.ts";
+import type { Actions } from "./$types";
+import { z } from "zod";
 
-export const load: PageServerLoad = async ({ cookies }) => {
-  const token = cookies.get("session");
-  if (token) {
-    return redirect(303, "/home");
-  }
-};
+const signupResponseSchema = z.object({
+  username: z.string().min(1),
+  email: z.string().email(),
+  message: z.string().optional(),
+})
+
+const signupRequestSchema = z.object({
+  username: z.string().min(3, { message: "Username must be at least 3 characters" }),
+  email: z.string().email({ message: "Invalid email address" }),
+  password: z.string().min(8, { message: "Password must be at least 8 characters" }),
+  confirmPassword: z.string()
+}).refine((data) => data.password === data.confirmPassword, {
+  message: "Passwords do not match",
+  path: ["confirmPassword"]
+})
 
 export const actions = {
   default: async ({ request }) => {
     const data = await request.formData();
-    const username = data.get("username")?.toString();
-    const email = data.get("email")?.toString();
-    const password = data.get("password")?.toString();
-    const confirmPassword = data.get("confirmPassword")?.toString();
 
-    if (!username || !email || !password) {
+    const input = {
+      username: getString(data.get("username")),
+      email: getString(data.get("email")),
+      password: getString(data.get("password")),
+      confirmPassword: getString(data.get("confirmPassword"))
+    }
+
+    const parsed = signupRequestSchema.safeParse(input);
+
+    if (!parsed.success) {
+      const { fieldErrors } = z.flattenError(parsed.error);
+
       return fail(400, {
-        missing: true,
-        message: "All fields need to be filled out",
-        username,
-        email,
+        username: input.username,
+        email: input.email,
+        errors: fieldErrors
       });
     }
 
-    if (password !== confirmPassword) {
-      return fail(400, { message: "Passwords do not match", username, email });
-    }
+    const { username, email, password } = parsed.data;
 
     try {
-      const res = await fetch(`${API_BASE_URL}/api/auth/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, email, password }),
-      });
-
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        return fail(res.status, {
-          message: errData.message || "Registration failed",
-          username,
-          email,
-        });
-      }
+      await authApiRequest(`api/auth/register`, { username, email, password }, signupResponseSchema);
     } catch (err) {
-      return fail(500, { message: "Registration failed", error: err, username, email});
+      if (err instanceof AuthApiError) {
+        return fail(err.status, { message: err.message, username, email });
+      }
+
+      console.error("Registration request failed: ", err);
+      return fail(500, { message: "Registration failed", username, email });
     }
 
     redirect(303, "/auth/login");

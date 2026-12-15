@@ -6,7 +6,7 @@
     label: string;
     name?: string;
     value?: string;
-    invalid?: boolean;
+    error?: string;
   }
 
   let {
@@ -14,31 +14,37 @@
     label,
     name = id,
     value = $bindable(''),
-    invalid = false,
+    error = undefined,
     type='text',
     class: className = '',
     ...rest
   }: Props = $props();
-
 </script>
 
-<div class="relative {className}">
-  <input
-    {id}
-    {type}
-    {name}
-    placeholder=" "
-    aria-invalid={invalid}
-    class="peer flex py-3 md:py-2 px-2 text-md md:text-sm rounded-md border-2  transition-all duration-200 outline-0 w-full
-    {invalid? 'border-red-500' : 'border-gray-400 focus:border-[#7BA0FF]'}"
-    bind:value
-    {...rest}
-  />
-  <label
-    for={id}
-    class="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 bg-white px-1 text-md md:text-sm transition-all duration-200 peer-focus:top-0 peer-focus:text-xs  peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:text-xs
-    {invalid? 'text-red-500': 'text-gray-400 peer-focus:text-[#7BA0FF]'}"
-  >
-    {label}
-  </label>
+<div class="{className}">
+  <div class="relative">
+    <input
+      {id}
+      {type}
+      {name}
+      placeholder=" "
+      aria-invalid={!!error}
+      aria-describedby={error ? `${id}-error` : undefined}
+      class="peer flex py-3 md:py-2 px-2 text-md md:text-sm rounded-md border-2  transition-all duration-200 outline-0 w-full
+      {!!error ? 'border-red-500' : 'border-gray-400 focus:border-[#7BA0FF]'}"
+      bind:value
+      {...rest}
+    />
+    <label
+      for={id}
+      class="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 bg-white px-1 text-md md:text-sm transition-all duration-200 peer-focus:top-0 peer-focus:text-xs  peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:text-xs
+      {!!error ? 'text-red-500': 'text-gray-400 peer-focus:text-[#7BA0FF]'}"
+    >
+      {label}
+    </label>
+  </div>
+
+  {#if error}
+    <p id={`${id}-error`} class="text-red-500 text-xs mt-1 pt-1">{error}</p>
+  {/if}
 </div>
