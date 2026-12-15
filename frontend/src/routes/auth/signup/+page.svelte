@@ -44,7 +44,7 @@
 </script>
 
 <div class="w-screen h-dvh flex justify-center items-center">
-  <div class="theme-surface theme-text-primary w-full h-full flex flex-col justify-end items-center md:h-auto md:w-2xl md:flex-row md:items-stretch md:rounded-xl md:p-2 md:pb-0 md:shadow-xl">
+  <div class="theme-card theme-text-primary w-full h-full flex flex-col justify-end items-center md:h-auto md:w-2xl md:flex-row md:items-stretch md:rounded-xl md:p-2 md:pb-0 md:shadow-xl">
 
     <AuthCard title="Welcome to " subtitle="Dive into various waves" coloredText="tuna" open={true}>
 

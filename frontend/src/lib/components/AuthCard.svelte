@@ -20,7 +20,7 @@
   }: Props = $props();
 </script>
 
-<div class="theme-surface theme-text-primary w-full h-full flex flex-col justify-end items-center md:h-auto md:w-2xl md:flex-row md:rounded-xl md:p-2 md:pb-0">
+<div class="theme-card theme-text-primary w-full h-full flex flex-col justify-end items-center md:h-auto md:w-2xl md:flex-row md:rounded-xl md:p-2 md:pb-0">
   <div class="theme-surface w-full h-4/6 flex flex-col rounded-t-[3rem] md:rounded-none md:w-1/2 md:h-full md:p-8">
     <div class="flex flex-col items-center pt-7 md:pt-0">
       <div class="flex flex-col items-center md:hidden">

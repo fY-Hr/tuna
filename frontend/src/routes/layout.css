@@ -60,6 +60,16 @@ body {
   background-color: var(--color-surface);
 }
 
+.theme-card {
+  background-color: transparent;
+}
+
+@media (min-width: 768px) {
+  .theme-card {
+    background-color: var(--color-surface);
+  }
+}
+
 .theme-primary {
   background-color: var(--color-primary);
 }
@@ -83,6 +93,17 @@ body {
 .theme-focus:focus {
   border-color: var(--color-primary);
 }
+
+.theme-input-label {
+  color: var(--color-font-secondary);
+}
+
+/* because the tailwind focus utility is getting overridden by the custom css,
+we check if the input is not invalid and focus manually here*/
+.theme-input:not([aria-invalid='true']):focus + .theme-input-label {
+  color: var(--color-primary); /* and then attach the --color-primary into the nearest element that has theme-input-label class*/
+}
+/* this is used on FloatingInput.svelte component*/
 
 .theme-button:hover {
   background-color: var(--color-surface);
