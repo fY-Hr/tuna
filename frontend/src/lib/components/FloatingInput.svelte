@@ -31,7 +31,7 @@
       aria-invalid={!!error}
       aria-describedby={error ? `${id}-error` : undefined}
       class="theme-input peer flex py-3 md:py-2 px-2 text-md md:text-sm rounded-md border-2 transition-all duration-200 outline-0 w-full
-      {!!error ? 'border-[var(--color-error)]' : 'theme-border theme-focus'}"
+      {!!error ? 'border-(--color-error)' : 'theme-border theme-focus'}"
       bind:value
       {...rest}
     />

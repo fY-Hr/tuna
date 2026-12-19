@@ -4,7 +4,6 @@
   import TunaIcon from "#lib/components/icons/TunaIcon.svelte"
   import TunaIconOpen from "#lib/components/icons/TunaIconOpen.svelte"
 
-
   const isLoginPage = $derived(page.url.pathname === '/auth/login');
 
   let { children }: LayoutProps = $props();

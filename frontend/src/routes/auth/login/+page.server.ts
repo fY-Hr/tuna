@@ -40,7 +40,7 @@ export const actions = {
     const { username, password } = parsed.data;
 
     try {
-      const body = await authApiRequest("api/auth/login", { username, password }, loginResponseSchema);
+      const body = await authApiRequest("/api/auth/login", { username, password }, loginResponseSchema);
       setAuthCookies(cookies, body);
     } catch (err) {
       if (err instanceof AuthApiError) {

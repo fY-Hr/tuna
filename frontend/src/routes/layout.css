@@ -125,3 +125,7 @@ we check if the input is not invalid and focus manually here*/
   background-color: var(--color-surface);
   color: var(--color-primary);
 }
+
+.nav-active {
+  background-color: var(--color-primary);
+}

@@ -9,7 +9,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 
   if (!accessToken && refreshToken) {
     try {
-      const tokens = await authApiRequest("api/auth/refresh", { refresh_token: refreshToken }, tokenResponseSchema)
+      const tokens = await authApiRequest("/api/auth/refresh", { refresh_token: refreshToken }, tokenResponseSchema)
       setAuthCookies(cookies, tokens);
       accessToken = tokens.access_token;
     } catch (err) {

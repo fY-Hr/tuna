@@ -46,7 +46,7 @@ export const actions = {
     const { username, email, password } = parsed.data;
 
     try {
-      await authApiRequest(`api/auth/register`, { username, email, password }, signupResponseSchema);
+      await authApiRequest(`/api/auth/register`, { username, email, password }, signupResponseSchema);
     } catch (err) {
       if (err instanceof AuthApiError) {
         return fail(err.status, { message: err.message, username, email });
