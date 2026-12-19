@@ -75,7 +75,7 @@
   <AuthCard title="Let's dive to the " subtitle="Dive into various waves." coloredText="wave">
     <form method="POST" use:enhance={handleSubmit} class="w-11/12 md:w-full flex items-center p-8 md:p-0 flex-col gap-4">
       {#if form?.message}
-        <p class="text-red-500 text-sm">{form.message}</p>
+        <p class="theme-error text-sm">{form.message}</p>
       {/if}
       <div class="flex flex-col gap-4 w-full">
         <FloatingInput id="username" name="username" label="Username" bind:value={username} error={form?.error?.username?.[0]} />

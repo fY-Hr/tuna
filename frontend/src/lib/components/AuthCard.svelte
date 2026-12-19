@@ -1,6 +1,7 @@
 <script lang="ts">
-  import tunaIcon from "#lib/assets/tuna-icon.svg";
-  import tunaIconOpen from "#lib/assets/tuna-icon-open.svg";
+  import TunaIcon from "#lib/components/icons/TunaIcon.svelte";
+  import TunaIconOpen from "#lib/components/icons/TunaIconOpen.svelte";
+
   import type { Snippet } from 'svelte';
 
   interface Props {
@@ -39,7 +40,11 @@
       <p class="text-md">{subtitle}</p>
     </div>
     <div class="flex justify-center relative">
-      <enhanced:img src={open ? tunaIconOpen : tunaIcon} alt="Tuna Icon" class="w-40" />
+      {#if open}
+        <TunaIconOpen classProp="theme-icon-primary" width={175} height={175} />
+      {:else}
+        <TunaIcon classProp="theme-icon-primary" width={175} height={175} />
+      {/if}
     </div>
   </div>
 </div>

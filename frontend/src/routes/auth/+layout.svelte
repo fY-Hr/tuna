@@ -1,8 +1,9 @@
 <script lang="ts">
   import type { LayoutProps } from './$types';
   import { page } from '$app/state';
-  import tunaIconOpen from "#lib/assets/tuna-icon-open.svg"
-  import tunaIcon from "#lib/assets/tuna-icon.svg"
+  import TunaIcon from "#lib/components/icons/TunaIcon.svelte"
+  import TunaIconOpen from "#lib/components/icons/TunaIconOpen.svelte"
+
 
   const isLoginPage = $derived(page.url.pathname === '/auth/login');
 
@@ -10,11 +11,11 @@
 </script>
 
 <div class="theme-background w-screen h-screen overflow-hidden">
-  <div class="absolute top-24 md:top-auto left-12 mr-12 z-10 md:bottom-0 md:left-10 md:mr-10">
+  <div class="absolute top-2 md:top-auto left-12 mr-12 z-10 md:bottom-0 md:left-10 md:mr-10">
 		{#if isLoginPage}
-			<enhanced:img src={tunaIconOpen} alt="" class="w-50 md:w-md md:h-md" />
+			<TunaIconOpen classProp="w-50 md:w-md md:h-md theme-icon-primary" width={400} height={400} />
 		{:else}
-			<enhanced:img src={tunaIcon} alt="" class="w-50 md:w-md md:h-md" />
+			<TunaIcon classProp="w-50 md:w-md md:h-md theme-icon-primary" width={400} height={400} />
 		{/if}
   </div>
   <div class="z-20 absolute">

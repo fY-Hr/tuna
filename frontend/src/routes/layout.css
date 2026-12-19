@@ -14,6 +14,7 @@
   --color-font-primary: #364153;
   --color-font-secondary: rgb(54 65 83 / 50%);
   --color-line: #efefef;
+  --color-error: #f87171;
 }
 
 :root[data-theme='dark'] {
@@ -26,6 +27,7 @@
   --color-font-primary: #ffffff;
   --color-font-secondary: rgb(255 255 255 / 50%);
   --color-line: #282848;
+  --color-error: #f87171;
 }
 
 /* Use the OS preference unless the application explicitly chose a theme. */
@@ -39,6 +41,7 @@
     --color-font-primary: #ffffff;
     --color-font-secondary: rgb(255 255 255 / 50%);
     --color-line: #282848;
+    --color-error: #f87171;
   }
 }
 
@@ -70,6 +73,15 @@ body {
   }
 }
 
+.theme-icon-primary {
+  color: var(--color-primary);
+}
+
+.theme-icon-primary svg {
+  stroke: currentColor;
+  fill: none;
+}
+
 .theme-primary {
   background-color: var(--color-primary);
 }
@@ -96,6 +108,10 @@ body {
 
 .theme-input-label {
   color: var(--color-font-secondary);
+}
+
+.theme-error {
+  color: var(--color-error);
 }
 
 /* because the tailwind focus utility is getting overridden by the custom css,

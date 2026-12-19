@@ -16,8 +16,13 @@
   </header>
 
   <aside class="[grid-area:sidebar] hidden md:block" aria-label="sidebar">
-    <nav aria-label="left">
-      <h1>sidebar</h1>
+    <nav class="flex flex-col p-7 gap-7" aria-label="left">
+      <div class="flex justify-between items-center">
+        <h1>tuna</h1>
+      </div>
+      <div class="">
+
+      </div>
     </nav>
   </aside>
 
