@@ -4,13 +4,7 @@ import { setAuthCookies } from "#lib/server/session.ts";
 import { getString } from "#lib/helper/getString.ts";
 import type { Actions } from "./$types";
 import { z } from "zod";
-
-const loginResponseSchema = z.object({
-  access_token: z.string().min(1),
-  refresh_token: z.string().min(1),
-  expires_in: z.number().int().positive(),
-  message: z.string().optional()
-})
+import { loginResponseSchema } from "#lib/schemas.ts";
 
 const loginRequestSchema = z.object({
   username: z.string().min(1, { message: "Username is required" }),

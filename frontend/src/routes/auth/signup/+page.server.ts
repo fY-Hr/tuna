@@ -3,12 +3,7 @@ import { fail, redirect } from "@sveltejs/kit";
 import { getString } from "#lib/helper/getString.ts";
 import type { Actions } from "./$types";
 import { z } from "zod";
-
-const signupResponseSchema = z.object({
-  username: z.string().min(1),
-  email: z.string().email(),
-  message: z.string().optional(),
-})
+import { signupResponseSchema } from "#lib/schemas.ts";
 
 const signupRequestSchema = z.object({
   username: z.string().min(3, { message: "Username must be at least 3 characters" }),

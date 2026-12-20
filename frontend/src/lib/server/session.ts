@@ -1,14 +1,10 @@
-import { z } from "zod";
 import type { Cookies } from "@sveltejs/kit";
+import { tokenResponseSchema, type TokenResponse } from "#lib/schemas.ts";
 import { dev } from "$app/env";
 
-export const tokenResponseSchema = z.object({
-  access_token: z.string().min(1),
-  refresh_token: z.string().min(1),
-  expires_in: z.number().int().positive(),
-});
+export { tokenResponseSchema };
 
-type Tokens = z.infer<typeof tokenResponseSchema>;
+type Tokens = TokenResponse;
 
 const base = { path: "/", httpOnly: true, sameSite: "lax", secure: !dev } as const;
 

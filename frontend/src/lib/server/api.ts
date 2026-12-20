@@ -1,5 +1,6 @@
 import { API_BASE_URL } from "$app/env/private";
 import { z } from "zod";
+import { errorResponseSchema } from "#lib/schemas.ts";
 
 interface ApiRequestOptions<T extends z.ZodType> {
    method?: "GET" | "POST" | "PATCH" | "DELETE",
@@ -19,7 +20,6 @@ export class ApiError extends Error {
   }
 }
 
-const errorResponseSchema = z.object({ message: z.string() });
 
 export async function apiRequest<T extends z.ZodType>(
   path: string,
