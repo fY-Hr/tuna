@@ -1,5 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state';
+
   import Bubbles from '@lucide/svelte/icons/bubbles';
   import WavesHorizontal from '@lucide/svelte/icons/waves-horizontal';
   import Settings from '@lucide/svelte/icons/settings';
@@ -7,11 +8,15 @@
   import TunaIcon from '#lib/components/icons/TunaIcon.svelte';
   import SidebarNavItem from '#lib/components/SidebarNavItem.svelte';
 
+  import LogOutButton from './LogOutButton.svelte';
+
   interface Props {
     username: string;
   }
 
   let { username }: Props = $props();
+
+
 </script>
 
 <aside class="[grid-area:sidebar] hidden md:block" aria-label="sidebar">
@@ -27,23 +32,26 @@
       <div class="flex flex-col gap-1">
         <p class="text-xs theme-text-secondary">Feeds</p>
         <SidebarNavItem href="/home" label="For you" active={page.url.pathname === '/home'}>
-          <Bubbles classProp="theme-icon-secondary" width={16} height={16} />
+          <Bubbles width={16} height={16} />
         </SidebarNavItem>
         <SidebarNavItem href="/following" label="Following" active={page.url.pathname === '/following'}>
-          <WavesHorizontal classProp="theme-icon-secondary" width={16} height={16} />
+          <WavesHorizontal width={16} height={16} />
         </SidebarNavItem>
       </div>
       <div class="flex flex-col gap-1">
         <p class="text-xs theme-text-secondary">You</p>
         <SidebarNavItem href={`/u/${username}`} label="Profile" active={page.url.pathname === `/u/${username}`}>
-          <UserRound classProp="theme-icon-secondary" width={16} height={16} />
+          <UserRound width={16} height={16} />
         </SidebarNavItem>
       </div>
       <div class="flex flex-col gap-1">
         <p class="text-xs theme-text-secondary">Others</p>
         <SidebarNavItem href="/settings" label="Settings" active={page.url.pathname === '/settings'}>
-          <Settings classProp="theme-icon-secondary" width={16} height={16} />
+          <Settings width={16} height={16} />
         </SidebarNavItem>
+        <LogOutButton classProp="flex items-center gap-2 hover:bg-(--color-background-secondary) p-1 px-3 rounded-lg transition-all duration-50 hover:cursor-pointer w-full text-left">
+          <span class="theme-error">Logout</span>
+        </LogOutButton>
       </div>
     </div>
   </nav>

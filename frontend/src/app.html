@@ -10,3 +10,13 @@
     <div style="display: contents">%sveltekit.body%</div>
   </body>
 </html>
+
+<script lang="ts">
+  // getting the theme from localStorage
+  const theme = localStorage.getItem("tuna-theme");
+  const root = document.documentElement;
+
+  if (theme === "light" || theme === "dark") {
+    root.dataset.theme = theme;
+  }
+</script>
