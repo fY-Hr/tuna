@@ -7,8 +7,7 @@
 
 <div class="grid min-h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr_auto]
             [grid-template-areas:'top'_'main'_'bottom']
-            md:grid-rows-none md:grid-cols-[280px_minmax(0,1fr)] md:[grid-template-areas:'sidebar_main']
-            lg:grid-rows-none lg:grid-cols-[280px_minmax(0,1fr)_320px] lg:[grid-template-areas:'sidebar_main_right']
+            md:grid-rows-none md:grid-cols-[280px_minmax(0,1fr)] md:[grid-template-areas:'sidebar_content']
             theme-background"
 >
   <header class="[grid-area:top] flex items-center justify-between px-7 md:hidden">
@@ -19,13 +18,16 @@
 
   <Sidebar username={data.user.username}/>
 
-  <main class="[grid-area:main] min-w-0 p-4">
-    {@render children()}
-  </main>
+  <div class="[grid-area:content] min-w-0 lg:grid lg:grid-cols-[minmax(0,1fr)_320px]">
+    <main class="min-w-0 p-4">
+      {@render children()}
+    </main>
 
-  <aside class="[grid-area:right] hidden lg:block" aria-label="search-suggestions">
-    <h1>suggestion-search</h1>
-  </aside>
+    <aside class="hidden lg:block" aria-label="search-suggestions">
+      <h1>suggestion-search</h1>
+    </aside>
+  </div>
+
   <nav class="[grid-area:bottom] flex items-center justify-between md:hidden" aria-label="bottom">
     <h1>bottom nav</h1>
   </nav>
