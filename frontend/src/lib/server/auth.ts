@@ -18,13 +18,3 @@ export async function authApiRequest<T extends z.ZodType>(
 export function refreshAuthTokens(refreshToken: string): Promise<TokenResponse> {
   return authApiRequest("/api/auth/refresh", { refresh_token: refreshToken }, tokenResponseSchema);
 }
-
-export async function authenticate(accessToken: string | undefined): Promise<boolean> {
-  if (!accessToken) return false;
-  try {
-    await apiRequest("/api/users/me", { accessToken: accessToken, responseSchema: meProfileResponseSchema });
-    return true;
-  } catch {
-    return false;
-  }
-}

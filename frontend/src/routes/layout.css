@@ -85,6 +85,11 @@ body {
   fill: none;
 }
 
+.theme-button-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
 .theme-primary {
   background-color: var(--color-primary);
 }
@@ -137,4 +142,11 @@ we check if the input is not invalid and focus manually here*/
 .menu-active {
   background-color: var(--color-primary);
   color: var(--color-on-primary);
+}
+
+/* theme transition animation */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: ease-in-out;
 }

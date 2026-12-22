@@ -7,7 +7,7 @@
 
 <div class="grid min-h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto]
             [grid-template-areas:'top'_'content'_'bottom']
-            md:grid-rows-[minmax(0,1fr)] md:grid-cols-[280px_minmax(0,1fr)] md:[grid-template-areas:'sidebar_content']
+            md:grid-rows-[minmax(0,1fr)] md:grid-cols-[248px_minmax(0,1fr)] md:[grid-template-areas:'sidebar_content']
             theme-background"
 >
   <header class="[grid-area:top] flex items-center justify-between px-7 md:hidden">

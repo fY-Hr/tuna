@@ -7,8 +7,16 @@
 	let theme = $state<Theme>(getTheme());
 
 	function changeTheme(selectedTheme: Theme) {
-		applyTheme(selectedTheme);
-		theme = selectedTheme;
+  	const updateTheme = () => {
+      applyTheme(selectedTheme);
+      theme = selectedTheme;
+    };
+
+    if (document.startViewTransition) {
+      document.startViewTransition(updateTheme);
+    } else {
+      updateTheme();
+    }
 	}
 </script>
 <div class="container h-full flex flex-col">
@@ -20,7 +28,7 @@
       <div class="flex items-center border rounded-lg theme-border theme-background overflow-hidden">
         <button
           class:menu-active={theme === "light"}
-          class="border-r theme-border p-2 hover:bg-(--color-primary) hover:brightness-90 hover:cursor-pointer"
+          class="border-r theme-border p-2 hover:bg-(--color-primary) hover:cursor-pointer"
           onclick={() => changeTheme("light")}
           title="Light theme"
         >
@@ -28,7 +36,7 @@
         </button>
         <button
           class:menu-active={theme === "dark"}
-          class="border-r theme-border p-2 hover:bg-(--color-primary) hover:brightness-90 hover:cursor-pointer"
+          class="border-r theme-border p-2 hover:bg-(--color-primary) hover:cursor-pointer"
           onclick={() => changeTheme("dark")}
           title="Dark theme"
         >
@@ -36,7 +44,7 @@
         </button>
         <button
           class:menu-active={theme === "system"}
-          class="p-2 hover:bg-(--color-primary) hover:brightness-90 hover:cursor-pointer"
+          class="p-2 hover:bg-(--color-primary) hover:cursor-pointer"
           onclick={() => changeTheme("system")}
           title="System theme"
         >
