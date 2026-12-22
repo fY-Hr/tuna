@@ -5,9 +5,9 @@
   const { children, data }: LayoutProps = $props();
 </script>
 
-<div class="grid min-h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr_auto]
-            [grid-template-areas:'top'_'main'_'bottom']
-            md:grid-rows-none md:grid-cols-[280px_minmax(0,1fr)] md:[grid-template-areas:'sidebar_content']
+<div class="grid min-h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto]
+            [grid-template-areas:'top'_'content'_'bottom']
+            md:grid-rows-[minmax(0,1fr)] md:grid-cols-[280px_minmax(0,1fr)] md:[grid-template-areas:'sidebar_content']
             theme-background"
 >
   <header class="[grid-area:top] flex items-center justify-between px-7 md:hidden">
@@ -18,8 +18,8 @@
 
   <Sidebar username={data.user.username}/>
 
-  <div class="[grid-area:content] min-w-0 lg:grid lg:grid-cols-[minmax(0,1fr)_320px]">
-    <main class="min-w-0 p-4 pb-0">
+  <div class="[grid-area:content] min-h-0 min-w-0 h-full lg:grid lg:grid-cols-[minmax(0,1fr)_320px]">
+    <main class="min-h-0 min-w-0 h-full p-4 pb-0 flex flex-col items-center">
       {@render children()}
     </main>
 
