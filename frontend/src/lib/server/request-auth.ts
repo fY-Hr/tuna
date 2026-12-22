@@ -12,26 +12,26 @@ export async function requestWithAuthRefresh<T>(event: RequestEvent, callback: (
     if (!apiError) {
       throw err;
     }
+  }
 
-    const refreshToken = event.cookies.get("refresh");
-    if (refreshToken) {
-      try {
-        const tokens = await refreshAuthTokens(refreshToken);
-        setAuthCookies(event.cookies, tokens);
-        const data = await callback(tokens.access_token);
-        // if refresh succeeded, updating the access token in locals
-        event.locals.accessToken = tokens.access_token;
-        return { data };
-      } catch (refreshErr) {
-        // if the refresh token is not valid anymore, clear the cookies and redirect to login
-        const refreshRejected = refreshErr instanceof ApiError && (refreshErr.status === 401 || refreshErr.status === 403);
-        if (!refreshRejected) {
-          throw refreshErr;
-        }
+  const refreshToken = event.cookies.get("refresh");
+  if (refreshToken) {
+    try {
+      const tokens = await refreshAuthTokens(refreshToken);
+      setAuthCookies(event.cookies, tokens);
+      const data = await callback(tokens.access_token);
+      // if refresh succeeded, updating the access token in locals
+      event.locals.accessToken = tokens.access_token;
+      return { data };
+    } catch (refreshErr) {
+      // if the refresh token is not valid anymore, clear the cookies and redirect to login
+      const refreshRejected = refreshErr instanceof ApiError && (refreshErr.status === 401 || refreshErr.status === 403);
+      if (!refreshRejected) {
+        throw refreshErr;
       }
     }
-
-    clearAuthCookies(event.cookies);
-    redirect(303, "/auth/login");
   }
+
+  clearAuthCookies(event.cookies);
+  redirect(303, "/auth/login");
 }
