@@ -14,7 +14,7 @@
   --color-surface: #ffffff;
   --color-font-primary: #364153;
   --color-font-secondary: rgb(54 65 83 / 50%);
-  --color-line: #efefef;
+  --color-line: #cbd5e1;
   --color-error: #f87171;
 }
 
@@ -130,6 +130,11 @@ we check if the input is not invalid and focus manually here*/
 }
 
 .nav-active {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.menu-active {
   background-color: var(--color-primary);
   color: var(--color-on-primary);
 }

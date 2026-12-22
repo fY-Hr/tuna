@@ -19,7 +19,7 @@
   <Sidebar username={data.user.username}/>
 
   <div class="[grid-area:content] min-w-0 lg:grid lg:grid-cols-[minmax(0,1fr)_320px]">
-    <main class="min-w-0 p-4">
+    <main class="min-w-0 p-4 pb-0">
       {@render children()}
     </main>
 
