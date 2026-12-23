@@ -1,14 +1,15 @@
 <script lang="ts">
   import { page } from '$app/state';
 
-  import Bubbles from '@lucide/svelte/icons/bubbles';
-  import WavesHorizontal from '@lucide/svelte/icons/waves-horizontal';
-  import WavesVertical from '@lucide/svelte/icons/waves-vertical';
-  import Settings from '@lucide/svelte/icons/settings';
-  import UserRound from '@lucide/svelte/icons/user-round';
-  import ChevronsLeft from '@lucide/svelte/icons/chevrons-left';
-
-  import TunaIcon from '#lib/components/icons/TunaIcon.svelte';
+  import {
+    Bubbles,
+    ChevronsLeft,
+    Settings,
+    TunaIcon,
+    UserRound,
+    WavesHorizontal,
+    WavesVertical,
+  } from '#lib/icons';
   import SidebarNavItem from '#lib/components/SidebarNavItem.svelte';
   import LogOutButton from './LogOutButton.svelte';
   import CreateWaveButton from './CreateWaveButton.svelte';

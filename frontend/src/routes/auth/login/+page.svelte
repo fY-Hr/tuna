@@ -9,7 +9,7 @@
   import type { SubmitFunction } from "$app/forms";
   import { page } from "$app/state";
   import { fly, fade } from "svelte/transition";
-  import CircleCheck from "@lucide/svelte/icons/circle-check";
+  import { CircleCheck } from '#lib/icons';
 
   let { form }: PageProps = $props();
 

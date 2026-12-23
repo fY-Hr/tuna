@@ -5,6 +5,7 @@
   "type": "module",
   "imports": {
     "#lib": "./src/lib/index.js",
+    "#lib/icons": "./src/lib/components/icons/index.ts",
     "#lib/*": "./src/lib/*"
   },
   "scripts": {

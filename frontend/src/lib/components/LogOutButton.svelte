@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import LogOut from '@lucide/svelte/icons/log-out';
-  import Loader from '@lucide/svelte/icons/loader';
+  import { Loader, LogOut } from '#lib/icons';
   import ModalDialog from '#lib/components/ModalDialog.svelte';
 
   interface LogOutButtonProps {

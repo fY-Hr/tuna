@@ -1,8 +1,6 @@
 <script lang="ts">
 	import { applyTheme, getTheme,  type Theme } from "#lib/helper/theme.ts";
-	import Sun from "@lucide/svelte/icons/sun"
-	import Moon from "@lucide/svelte/icons/moon"
-	import Laptop from "@lucide/svelte/icons/laptop"
+	import { Laptop, Moon, Sun } from '#lib/icons';
 
 	let theme = $state<Theme>(getTheme());
 

@@ -18,13 +18,13 @@ export async function requestWithAuthRefresh<T>(event: RequestEvent, callback: (
   if (refreshToken) {
     try {
       const tokens = await refreshAuthTokens(refreshToken);
+
       setAuthCookies(event.cookies, tokens);
       const data = await callback(tokens.access_token);
-      // if refresh succeeded, updating the access token in locals
-      event.locals.accessToken = tokens.access_token;
+      event.locals.accessToken = tokens.access_token; // if refresh succeeded, updating the access token in locals
       return { data };
+
     } catch (refreshErr) {
-      // if the refresh token is not valid anymore, clear the cookies and redirect to login
       const refreshRejected = refreshErr instanceof ApiError && (refreshErr.status === 401 || refreshErr.status === 403);
       if (!refreshRejected) {
         throw refreshErr;
@@ -32,6 +32,7 @@ export async function requestWithAuthRefresh<T>(event: RequestEvent, callback: (
     }
   }
 
+  // if the refresh token is not valid anymore, clear the cookies and redirect to login
   clearAuthCookies(event.cookies);
   redirect(303, "/auth/login");
 }
