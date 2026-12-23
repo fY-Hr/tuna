@@ -44,7 +44,7 @@
     <div class="grid grid-cols-[1fr_auto_1fr] items-center border-b theme-border theme-font-primary px-4 py-3">
       <button
         type="button"
-        class="justify-self-start rounded-full px-3 py-1 text-sm theme-surface hover:brightness-125 hover:cursor-pointer focus-visible:outline-2 disabled:opacity-50 disabled:cursor-not-allowed"
+        class="justify-self-start rounded-full px-3 py-1 text-sm theme-surface hover:brightness-90 hover:cursor-pointer focus-visible:outline-2 disabled:opacity-50 disabled:cursor-not-allowed"
         disabled={isLoading}
         onclick={() => isModalOpen = false}
       >
@@ -52,7 +52,7 @@
       </button>
       <div class="flex items-center gap-2">
         <WavesHorizontal size={18} />
-        <h2 class="font-semibold">New wave</h2>
+        <h2 class="font-semibold mb-1">New wave</h2>
       </div>
     </div>
 
@@ -88,7 +88,7 @@
           <button
             type="submit"
             disabled={isLoading || isEmpty}
-            class="flex min-w-24 items-center justify-center gap-2 rounded-full theme-primary px-4 py-1.5 font-semibold hover:brightness-90 hover:cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            class="flex min-w-17 items-center justify-center gap-2 rounded-full theme-button-primary px-2 py-1.5 font-semibold hover:brightness-90 hover:cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {#if isLoading}
               <Loader size={16} class="animate-spin" />
