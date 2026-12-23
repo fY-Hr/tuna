@@ -3,7 +3,10 @@ import { ApiError } from "#lib/server/api.ts";
 import { refreshAuthTokens } from "#lib/server/auth.ts";
 import { setAuthCookies, clearAuthCookies } from "#lib/server/session.ts";
 
-export async function requestWithAuthRefresh<T>(event: RequestEvent, callback: (token: string) => Promise<T>) {
+export async function requestWithAuthRefresh<T>(
+  event: Pick<RequestEvent, "locals" | "cookies">,
+  callback: (token: string) => Promise<T>,
+) {
   try {
     const data = await callback(event.locals.accessToken || "");
     return { data };
