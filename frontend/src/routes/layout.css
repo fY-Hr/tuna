@@ -1,1 +1,152 @@
 @import "tailwindcss";
+
+/*
+ * Theme tokens are semantic: components should use what a color means,
+ * rather than depending on a specific hex value.
+ */
+:root {
+  color-scheme: light;
+
+  --color-primary: #7ba0ff;
+  --color-on-primary: #ffffff;
+  --color-background: #e2e8f0;
+  --color-background-secondary: #f8fafc;
+  --color-surface: #ffffff;
+  --color-font-primary: #364153;
+  --color-font-secondary: rgb(54 65 83 / 50%);
+  --color-line: #cbd5e1;
+  --color-error: #f87171;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-primary: #7ba0ff;
+  --color-on-primary: #ffffff;
+  --color-background: #000022;
+  --color-background-secondary: #1a1a44;
+  --color-surface: #1a1a44;
+  --color-font-primary: #ffffff;
+  --color-font-secondary: rgb(255 255 255 / 50%);
+  --color-line: #282848;
+  --color-error: #f87171;
+}
+
+/* Use the OS preference unless the application explicitly chose a theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --color-on-primary: #ffffff;
+    --color-background: #000022;
+    --color-background-secondary: #1a1a44;
+    --color-surface: #1a1a44;
+    --color-font-primary: #ffffff;
+    --color-font-secondary: rgb(255 255 255 / 50%);
+    --color-line: #282848;
+    --color-error: #f87171;
+  }
+}
+
+html,
+body {
+  background-color: var(--color-background);
+  color: var(--color-font-primary);
+}
+
+.theme-background {
+  background-color: var(--color-background);
+}
+
+.theme-background-secondary {
+  background-color: var(--color-background-secondary);
+}
+
+.theme-surface {
+  background-color: var(--color-surface);
+}
+
+.theme-card {
+  background-color: transparent;
+}
+
+@media (min-width: 768px) {
+  .theme-card {
+    background-color: var(--color-surface);
+  }
+}
+
+.theme-icon-primary {
+  color: var(--color-primary);
+}
+
+.theme-icon-primary svg {
+  stroke: currentColor;
+  fill: none;
+}
+
+.theme-button-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.theme-primary {
+  background-color: var(--color-primary);
+}
+
+.theme-text-primary {
+  color: var(--color-font-primary);
+}
+
+.theme-text-secondary {
+  color: var(--color-font-secondary);
+}
+
+.theme-text-primary-color {
+  color: var(--color-primary);
+}
+
+.theme-border {
+  border-color: var(--color-line);
+}
+
+.theme-focus:focus {
+  border-color: var(--color-primary);
+}
+
+.theme-input-label {
+  color: var(--color-font-secondary);
+}
+
+.theme-error {
+  color: var(--color-error);
+}
+
+/* because the tailwind focus utility is getting overridden by the custom css,
+we check if the input is not invalid and focus manually here*/
+.theme-input:not([aria-invalid='true']):focus + .theme-input-label {
+  color: var(--color-primary); /* and then attach the --color-primary into the nearest element that has theme-input-label class*/
+}
+/* this is used on FloatingInput.svelte component*/
+
+.theme-button:hover {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.nav-active {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.menu-active {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* theme transition animation */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: ease-in-out;
+}

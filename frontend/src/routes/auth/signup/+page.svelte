@@ -44,13 +44,13 @@
 </script>
 
 <div class="w-screen h-dvh flex justify-center items-center">
-  <div class="w-full h-full flex flex-col justify-end items-center md:h-auto md:w-2xl md:flex-row md:items-stretch md:bg-white md:rounded-xl md:p-2 md:pb-0 text-gray-700 md:shadow-xl">
+  <div class="theme-card theme-text-primary w-full h-full flex flex-col justify-end items-center md:h-auto md:w-2xl md:flex-row md:items-stretch md:rounded-xl md:p-2 md:pb-0 md:shadow-xl">
 
     <AuthCard title="Welcome to " subtitle="Dive into various waves" coloredText="tuna" open={true}>
 
       <form method="POST" use:enhance={handleSubmit} class="w-11/12 md:w-full flex items-center p-8 md:p-0 flex-col gap-4">
         {#if form?.message}
-          <p class="text-red-500 text-sm">{form.message}</p>
+          <p class="theme-error text-sm">{form.message}</p>
         {/if}
         <div class="flex flex-col gap-4 w-full">
           <FloatingInput id="username" name="username" label="Username" bind:value={username} error={form?.errors?.username?.[0]} />
@@ -61,7 +61,7 @@
 
         <SubmitButton status={status} buttonText="Sign Up" />
 
-        <p class="text-sm text-gray-400">Already have an account? <a href="/auth/login" class="text-[#7BA0FF] underline">Log in</a></p>
+        <p class="theme-text-secondary text-sm">Already have an account? <a href="/auth/login" class="theme-text-primary-color underline">Log in</a></p>
       </form>
 
     </AuthCard>

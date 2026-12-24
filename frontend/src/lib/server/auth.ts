@@ -1,45 +1,20 @@
-import { API_BASE_URL } from "$app/env/private";
+// this file is used for wrapper around the auth api request
+// if there is update to the auth, it'll be more convenient to update here
+import { apiRequest, ApiError } from "./api";
+import { tokenResponseSchema, meProfileResponseSchema, type TokenResponse } from "#lib/schemas.ts";
 import { z } from "zod";
 
-export class AuthApiError extends Error {
-  // i just know that Error has no status attribute rn
-  public status: number;
-
-  constructor(message: string, status: number) {
-    super(message);
-    this.name = "AuthApiError";
-    this.status = status;
-  }
-}
-
-const errorResponseSchema = z.object({ message: z.string() });
+// just extending the basic ApiError for now
+export { ApiError as AuthApiError };
 
 export async function authApiRequest<T extends z.ZodType>(
   path: string,
   payload: Record<string, string>,
-  schema: T,
+  responseSchema: T,
 ): Promise<z.infer<T>> {
-  const res = await fetch(`${API_BASE_URL}/${path}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
+  return apiRequest(path, { method: "POST", body: payload, responseSchema });
+}
 
-  const body: unknown = await res.json().catch(() => null);
-
-  if (!res.ok) {
-    const errorParse = errorResponseSchema.safeParse(body);
-    throw new AuthApiError(errorParse.success ? errorParse.data.message : "Authentication request failed", res.status);
-  }
-
-  const parsed = schema.safeParse(body);
-
-  // so with zod validation, you can check the parse success or not by checking the `success` property
-  if (!parsed.success) {
-    throw new AuthApiError("Invalid response from API", 502);
-  }
-
-  return parsed.data;
+export function refreshAuthTokens(refreshToken: string): Promise<TokenResponse> {
+  return authApiRequest("/api/auth/refresh", { refresh_token: refreshToken }, tokenResponseSchema);
 }

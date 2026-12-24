@@ -188,6 +188,9 @@ importers:
       '@lucide/svelte':
         specifier: ^1.61.0
         version: 1.61.0(svelte@5.57.2)
+      '@tanstack/svelte-query':
+        specifier: ^6.4.12
+        version: 6.4.12(svelte@5.57.2)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -882,6 +885,14 @@ packages:
     resolution: {integrity: sha512-yYU8cogLeSh/ms2jh8Fj7jaba/EWa7Ja6GoUqYZaraEuCI5YS6ms6ObZgjjedm+jm6XZjdNRWBpPP6Z86oOxcw==}
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
+
+  '@tanstack/query-core@5.108.9':
+    resolution: {integrity: sha512-ymbA7PTXmWQPAxCnw6FyOzsQuUQih6RbA0SE3hUIVitjIbgR0uni2RBg/hmCs5TiPJlQTidtDfwK6DRUrb7zRw==}
+
+  '@tanstack/svelte-query@6.4.12':
+    resolution: {integrity: sha512-xG2wKBPNo1SFkEQvr4r6DOZVPGI+M5yOf4rd3xxvUCL2KAXBj9x01yzTvPD6ru1N21cDgerURtdcmhJkirUG/A==}
+    peerDependencies:
+      svelte: ^5.25.0
 
   '@testing-library/dom@10.4.2':
     resolution: {integrity: sha512-yzr2S9HyAIdhz2/6qHgbs665Q7PKVcDF05vsOlHPxG1mo36gKVesdYVeDLnXgfjJ03CrKRk08knc6+E/9m8v2Q==}
@@ -2217,6 +2228,13 @@ snapshots:
       '@tailwindcss/oxide': 4.3.3
       tailwindcss: 4.3.3
       vite: '@voidzero-dev/vite-plus-core@1.1.0(jiti@2.7.0)(typescript@6.0.3)'
+
+  '@tanstack/query-core@5.108.9': {}
+
+  '@tanstack/svelte-query@6.4.12(svelte@5.57.2)':
+    dependencies:
+      '@tanstack/query-core': 5.108.9
+      svelte: 5.57.2
 
   '@testing-library/dom@10.4.2':
     dependencies:
